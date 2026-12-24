@@ -191,8 +191,13 @@ export function endNight(t: Turn): Step {
   if (witch?.choice === 'poison' && witch.target) causes.set(witch.target, 'poison');
   s.guardLast = guardTarget === 0 ? null : guardTarget;
   s.night.deaths = [...causes].map(([seat, cause]) => ({ seat, cause })).sort((a, b) => a.seat - b.seat);
-  t.emit('night_result', 'host', `【房主】夜晚结算：刀口 ${knife || '无'}，守护 ${guardTarget || '无'}，解药${saved ? '已用' : '未用'}，死亡 ${s.night.deaths.map((d) => `${d.seat} 号`).join('、') || '无'}。`, {
+  t.emit('night_result', 'host', nightSummary(knife, guarded, saved, s.night.deaths.map((d) => d.seat)), {
     knife, guarded, saved, guardTarget, deaths: s.night.deaths,
   });
   return t.complex && s.day === 1 ? 'election' : 'dawn';
+}
+
+function nightSummary(knife: Seat, guarded: boolean, saved: boolean, dead: Seat[]): string {
+  const attack = knife === 0 ? '狼队空刀' : `狼队刀 ${knife} 号${guarded ? '，被守卫守住' : ''}${saved ? '，被女巫救' : ''}${guarded && saved ? '（同守同救）' : ''}`;
+  return `【房主】夜晚结算：${attack}；${dead.length === 0 ? '无人死亡' : `死亡：${dead.map((x) => `${x} 号`).join('、')}`}。`;
 }

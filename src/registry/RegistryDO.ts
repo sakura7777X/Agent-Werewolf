@@ -4,26 +4,10 @@ import type { Mode } from '../engine/index.ts';
 import type { Env } from '../env.ts';
 import type { RoomStatus } from '../room/model.ts';
 import { SlidingWindow } from '../api/ratelimit.ts';
+import type { NewRoom, RoomIndex } from './types.ts';
 
 const DAY_MS = 24 * 60 * 60_000;
 export const KEEP_MS = 90 * DAY_MS;
-
-export interface RoomIndex {
-  roomCode: string;
-  roomId: string;
-  reportKey: string;
-  mode: Mode;
-  playerCount: number;
-  games: number;
-  status: RoomStatus;
-  gameNo: number;
-  joined: number;
-  createdAt: number;
-  closedAt: number | null;
-  hasReport: boolean;
-}
-
-export type NewRoom = Pick<RoomIndex, 'roomCode' | 'roomId' | 'reportKey' | 'mode' | 'playerCount' | 'games' | 'createdAt'>;
 
 export class RegistryDO extends DurableObject<Env> {
   private readonly sql: SqlStorage;

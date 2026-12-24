@@ -1,7 +1,7 @@
 // 报告的 Markdown 版本，方便交给任何 AI 点评。
-import { CAMP_NAME, CAUSE_NAME, MODE_NAME, ROLE_INFO, TIMING_NAME } from '../engine/constants.ts';
+import { CAMP_NAME, MODE_NAME, ROLE_INFO, TIMING_NAME } from '../engine/constants.ts';
 import type { Seat } from '../engine/types.ts';
-import { OUTCOME_NAME, SPEECH_KIND_NAME, VOTE_KIND_NAME, winnerText } from './labels.ts';
+import { deathText, OUTCOME_NAME, SPEECH_KIND_NAME, VOTE_KIND_NAME, winnerText } from './labels.ts';
 import type { GameReport, Report, TimelineEntry } from './types.ts';
 
 export function reportMarkdown(r: Report): string {
@@ -46,7 +46,7 @@ function gameSection(g: GameReport): string {
     `## 第 ${g.game} 局：${winnerText(g.winner)}${g.reason ? `（${g.reason}）` : ''}，共 ${g.days} 天`,
     `角色：${g.board}`,
     table(['座位', '名字', '身份', '阵营', '结局'], g.roster.map((p) => [
-      p.seat, p.name, ROLE_INFO[p.role].name, CAMP_NAME[p.camp], p.death ? `第 ${p.death.day} 天${CAUSE_NAME[p.death.cause]}` : '存活到最后',
+      p.seat, p.name, ROLE_INFO[p.role].name, CAMP_NAME[p.camp], deathText(p.death),
     ])),
   ];
   for (const day of g.timeline) {

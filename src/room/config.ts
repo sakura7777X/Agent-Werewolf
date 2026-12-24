@@ -21,7 +21,7 @@ export function parseConfig(raw: Raw): RoomConfig | string {
   const mode = raw.mode ?? CONFIG_DEFAULTS.mode;
   if (mode !== 'simple' && mode !== 'complex') return '模式只能是 simple 或 complex';
   const timing = raw.timing ?? CONFIG_DEFAULTS.timing;
-  if (typeof timing !== 'string' || !(timing in TIMING_SECONDS)) return '计时只能是 fast、normal 或 slow';
+  if (typeof timing !== 'string' || !Object.hasOwn(TIMING_SECONDS, timing)) return '计时只能是 fast、normal 或 slow';
   const seatMode = raw.seatMode ?? CONFIG_DEFAULTS.seatMode;
   if (seatMode !== 'random' && seatMode !== 'join') return '排座方式只能是 random 或 join';
 

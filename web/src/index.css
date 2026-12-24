@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+/* 夜色为底，月光黄为唯一强调色；红、蓝、绿只留给阵营 */
+@theme {
+  --color-background: #0c0f1a;
+  --color-card: #141929;
+  --color-raised: #1c2338;
+  --color-border: #2a3350;
+  --color-foreground: #dfe3f0;
+  --color-muted: #96a0be;
+  --color-moon: #e9b85c;
+  --color-moon-ink: #1d1503;
+  --color-wolf: #f2716b;
+  --color-god: #7fb0ff;
+  --color-villager: #6fce97;
+  --font-sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-display: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', STSong, SimSun, serif;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { color-scheme: dark; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  h1, h2 { @apply font-display; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-moon; }
+}
+
+/* 座位圈：每个座位按角度排在圆周上 */
+.ring-seat {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7.25rem;
+  transform: translate(-50%, -50%) translate(calc(sin(var(--angle)) * var(--radius)), calc(cos(var(--angle)) * var(--radius) * -1));
+}

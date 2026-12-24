@@ -142,11 +142,12 @@ export class RoomCore {
 
   /** 接受引擎的一次结果。countTimeouts=false 用于房主主动跳过，不算玩家超时。 */
   private apply(result: ReduceResult, countTimeouts: boolean): void {
+    const secret = this.inSecretPhase();
     this.data.game = result.state;
     this.emit(result.events);
     const summary = this.r.games.at(-1);
     if (summary) summary.days = Math.max(1, result.state.day);
-    if (countTimeouts) for (const seat of result.timeouts) this.noteTimeout(this.player(seat));
+    if (countTimeouts) for (const seat of result.timeouts) this.noteTimeout(this.player(seat), secret);
     this.publishDelegation();
     if (result.state.result) this.onGameOver(result.state);
     else this.scheduleNpcs(result.state);
@@ -283,10 +284,15 @@ export class RoomCore {
     return true;
   }
 
-  private noteTimeout(p: RoomPlayer): void {
+  /**
+   * 夜间（和开枪）超时只计入总数，不计入“连续超时”：同样掉线的人里，只有特殊身份会多出夜间超时，
+   * 如果因此更早被公开托管，别人就能猜出他有夜间技能。
+   */
+  private noteTimeout(p: RoomPlayer, secret: boolean): void {
     if (this.isBot(p)) return;
-    p.consecutiveTimeouts += 1;
     p.totalTimeouts += 1;
+    if (secret) return;
+    p.consecutiveTimeouts += 1;
     if (p.consecutiveTimeouts === WARN_TIMEOUTS) {
       this.effects.push({ kind: 'telegram', text: `⚠️ 房间 ${this.r.roomCode}：${p.seat} 号「${p.name}」连续 ${WARN_TIMEOUTS} 次超时，可能掉线了。` });
     }
