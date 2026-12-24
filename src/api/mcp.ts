@@ -8,6 +8,8 @@ import { ACTION_NAMES } from './actions.ts';
 import { failure, getRules, getState, joinRoom, parseInvite, submitAction, waitTurn } from './service.ts';
 
 const KEEP_WAITING = '调用完后必须立刻调用 wolf_wait，直到它返回 ROOM_CLOSED。';
+// 只查看、不改变局面的工具：标明后，有些平台不会每次都弹窗问用户
+const readOnly = { readOnlyHint: true };
 const token = z.string().describe('wolf_join 返回的令牌，以 wolf_ 开头');
 
 type Result = PlayerOutput | PlayerError;
@@ -44,6 +46,7 @@ function createServer(env: Env): McpServer {
   });
 
   server.registerTool('wolf_wait', {
+    annotations: readOnly,
     description: `等待轮到你。没轮到时会一直等到超时再返回，这是正常的，请立刻再次调用。${KEEP_WAITING}`,
     inputSchema: z.object({
       token,
@@ -53,6 +56,7 @@ function createServer(env: Env): McpServer {
   }, async (a) => toolResult(await waitTurn(env, a.token, { cursor: a.cursor ?? null, seconds: a.max_wait_sec ?? 45, mode: 'auto' })));
 
   server.registerTool('wolf_state', {
+    annotations: readOnly,
     description: `查看当前局面和你的私有信息。断线或忘记前情时，用 full=true 查看本局全部经过。${KEEP_WAITING}`,
     inputSchema: z.object({ token, full: z.boolean().optional().describe('是否包含本局全部经过') }),
   }, async (a) => toolResult(await getState(env, a.token, a.full ?? false)));
@@ -72,6 +76,7 @@ function createServer(env: Env): McpServer {
   }, async (a) => toolResult(await submitAction(env, a.token, a)));
 
   server.registerTool('wolf_rules', {
+    annotations: readOnly,
     description: `查看本房间的规则和你的角色说明。${KEEP_WAITING}`,
     inputSchema: z.object({ token }),
   }, async (a) => toolResult(await getRules(env, a.token)));

@@ -1,5 +1,7 @@
 # 决定记录
 
+这里的“方案”指本项目最初的制作方案，没有放进仓库。
+
 方案没写明、或写法之间有出入的地方，按“最简单、可测试”自己定的做法。规则以方案第 4–6 节为准。
 
 ## 规则
@@ -49,5 +51,7 @@
 31. **构建网页写进 `wrangler.jsonc`**：部署时自动构建，Cloudflare 后台里不用填构建命令。
 32. **`.npmrc` 里的 `legacy-peer-deps`**：npm 10 解析 Vitest 4 的依赖时会崩溃，这一行绕开它。
 33. **测试工具**：按方案使用 `@cloudflare/vitest-pool-workers`。它已改名为 `@cloudflare/vitest-plugin` 且不再更新，自带的运行时只支持到 2026-08-22，所以房间测试用这个日期；线上用 `wrangler.jsonc` 里的日期。
-34. **shadcn/ui 组件手写**：制作环境访问不到它的下载站，所以按同样的写法（Radix + Tailwind）手写了用到的几个。
+34. **shadcn/ui 组件手写**：没有用它的下载工具，按同样的写法（Radix + Tailwind）手写了用到的几个。
 35. **报告里的“自称预言家”“谎报”**：按常见说法匹配，可能漏判或误判，页面上已注明仅供参考。
+36. **登录 Cloudflare 用设备码**：云电脑上没有房主的浏览器，也不该让房主把令牌发进聊天，所以部署指南以 `wrangler login --device` 为主。
+37. **只查看的 MCP 工具标为只读**：`wolf_wait`、`wolf_state`、`wolf_rules` 带 `readOnlyHint`，有些平台因此不会每次都弹窗确认。
