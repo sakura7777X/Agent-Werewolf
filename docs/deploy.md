@@ -60,7 +60,7 @@ cd ~/Agent-Werewolf && npm ci
 cd ~/Agent-Werewolf && npx wrangler deploy --dry-run
 ```
 
-**成功的样子**：最后出现 `--dry-run: exiting now.`
+**成功的样子**：末尾附近出现 `--dry-run: exiting now.`
 
 ## 第 3 步：登录 Cloudflare【需要房主点一次同意】
 
