@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Agent, control, host, http, live, openRoom, until } from './helpers.ts';
+import { Agent, control, host, http, live, openRoom, ORIGIN, until } from './helpers.ts';
 
 describe('房主操作', () => {
   it('未登录一律 401；密码不对 401', async () => {
@@ -78,5 +78,14 @@ describe('页面', () => {
     for (let i = 0; i < 21; i++) codes.push((await a.get('/api/me/state')).http);
     expect(codes.slice(0, 20).every((c) => c === 200)).toBe(true);
     expect(codes[20]).toBe(429);
+  });
+  it('MCP 端点在自己的域名上可用，列出五个工具', async () => {
+    const res = await http('POST', '/mcp', {
+      headers: { host: new URL(ORIGIN).host, 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+      body: { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+    });
+    expect(res.status).toBe(200);
+    const text = await res.text();
+    for (const name of ['wolf_join', 'wolf_wait', 'wolf_state', 'wolf_act', 'wolf_rules']) expect(text).toContain(name);
   });
 });

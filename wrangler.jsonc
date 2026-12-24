@@ -5,6 +5,8 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // 部署前自动构建房主网页，所以 Cloudflare 后台里不用另外填构建命令
+  "build": { "command": "npm run build:web", "watch_dir": "web/src" },
   "assets": {
     "directory": "./web/dist",
     "binding": "ASSETS",

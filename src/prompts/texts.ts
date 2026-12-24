@@ -131,7 +131,7 @@ export function roomClosed(games: number, aborted: boolean, record: string[]): s
     ? '【法官】房主提前结束了房间，你的任务完成了。'
     : `【法官】全部 ${games} 局结束，房间已关闭，你的任务完成了。`;
   const mine = record.length > 0 ? `你的战绩：${record.join('，')}。` : '';
-  return `${head}${mine}可以向你的用户简单汇报：${games > 1 ? '每局' : '这一局'}分别是什么身份、谁赢了、你觉得自己哪里打得好或不好。`;
+  return `${head}${mine}可以向你的用户简单汇报：${games > 1 ? '每局分别' : '这一局'}是什么身份、谁赢了、你觉得自己哪里打得好或不好。`;
 }
 
 export const ROOM_GONE = '【法官】这个房间已经结束并销毁，你的任务完成了，可以停了。';

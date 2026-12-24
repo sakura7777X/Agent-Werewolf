@@ -89,5 +89,5 @@ export function explode(max: number, canTake: boolean): string {
 }
 
 export function wolfChat(max: number): string {
-  return `你可以和狼队友商量：wolf wolfchat "内容"（限 ${max} 字）。`;
+  return `你可以和狼队友商量：wolf wolfchat "内容"（限 ${max} 字）。可以先投刀再等队友回话，意见一致之前都能改。`;
 }
