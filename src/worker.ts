@@ -1,6 +1,7 @@
 // 路由入口。只转发，不含任何游戏规则。
 import { handleHostApi } from './api/host.ts';
 import { BodyError, json } from './api/http.ts';
+import { handleMcp } from './api/mcp.ts';
 import { handlePage } from './api/pages.ts';
 import { handlePlayerApi } from './api/rest.ts';
 import type { Env } from './env.ts';
@@ -9,11 +10,12 @@ export { RegistryDO } from './registry/RegistryDO.ts';
 export { RoomDO } from './room/RoomDO.ts';
 
 export default {
-  async fetch(request, env, _ctx): Promise<Response> {
+  async fetch(request, env, ctx): Promise<Response> {
     const url = new URL(request.url);
     try {
       return (
         (await handlePlayerApi(request, env, url)) ??
+        (await handleMcp(request, env, ctx, url)) ??
         (await handleHostApi(request, env, url)) ??
         (await handlePage(request, env, url)) ??
         (await staticPage(request, env, url))

@@ -32,6 +32,10 @@
     "wrangler": "4.177.0"
   },
   "scripts": {
-    "sim": "tsx scripts/sim.ts"
+    "sim": "tsx scripts/sim.ts",
+    "dev": "wrangler dev",
+    "e2e": "tsx scripts/e2e.ts",
+    "typecheck": "tsc -p . --noEmit",
+    "mcp-smoke": "tsx scripts/mcp_smoke.ts"
   }
 }
